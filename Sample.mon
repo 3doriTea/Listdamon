@@ -1,0 +1,73 @@
+/import "Listda.mon"
+
+/print "-------リストの宣言--------"
+
+names = @List
+/print names
+
+/print "-------値の追加--------"
+
+elem = "John"
+@names.Push
+
+elem = "Tom"
+@names.Push
+
+elem = "Goemon"
+@names.Push
+
+elem = "Job"
+result = @names.Push
+
+/print $"Last Pushed result -> (result)"
+
+/print "-------値の参照--------"
+
+/print $"0 -> (@names.0)"
+/print $"1 -> (@names.1)"
+/print $"2 -> (@names.2)"
+/print $"3 -> (@names.3)"
+/print $"Count -> (@names.Count)"
+
+/print "-------index=1を削除--------"
+
+index = 1
+result = @names.Remove
+
+/print $"Removed result -> (result)"
+
+/print "-------index=5を削除--------"
+
+index = 5
+result = @names.Remove
+
+/print $"Removed result -> (result)"
+
+/print "-------要素の周回--------"
+
+callback = [index : "添え字" elem : "要素"](
+    /print $"(index) -> (elem)"
+)
+@names.ForEach
+
+/print "-------末尾を削除--------"
+
+result = @names.Pop
+
+/print $"Poped result -> (result)"
+
+@names.ForEach
+
+/print "-------要素の全削除--------"
+
+result = @names.Clear
+
+@names.ForEach
+
+/print $"Cleared result -> (result)"
+
+/print "-------存在しない末尾を削除--------"
+
+result = @names.Pop
+
+/print $"Poped result -> (result)"
